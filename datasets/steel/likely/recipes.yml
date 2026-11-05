@@ -221,7 +221,7 @@
   inputs: 
     Nitrogen: 0.02
     # 1.31 kg coal per kg coke: coal/coke energy ratio 1.40 (n=9 plant-years,
-    # ABM plant energy balances 2010-2021 (Tubarao, CSN, Cubatao, Gerdau Ouro Branco, Ipatinga)). Was 1.1, with the missing coal booked as oven fuel.
+    # Brazilian integrated-plant energy balances (published ABM balances and company data)). Was 1.1, with the missing coal booked as oven fuel.
     Coal: 1.31
   outputs:
     Coke: 1.0

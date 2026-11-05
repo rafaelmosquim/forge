@@ -699,7 +699,7 @@ with st.sidebar:
         max_value=0.3,
         value=float(0.10 if _loss_default is None else _loss_default),
         step=0.01,
-        help="Brazilian plant balances: 3-19%, mean ~10%.",
+        help="Brazilian plant balances: mean ~10%; 5-19% in the published balances.",
     )
 
     route = _route_from_scenario(scenario, scenario_name, descriptor)

@@ -1,8 +1,11 @@
 # Changelog
 
-## 2.1.2 (2026-11-05)
+## 2.1.2 (2026-12-08)
 
-No model change: every result is identical to 2.1.1.
+Route emission factors and every result without efficiency gains are identical to 2.1.1; scenario results with efficiency gains change through the blast-furnace floors.
+
+### Fixed
+- Blast-furnace energy-intensity floors in the paper scenarios are stated on the gross basis of the current dataset: 16.0 GJ/t hot metal for the coke-fired furnace (`BF_FLOOR_COKE`; Fruehan et al. 2000's practical minimum of 10.4 GJ/t, net of a 5.6 GJ/t off-gas credit) and 12.3 GJ/t for the charcoal-fired furnace (`BF_FLOOR_CHARCOAL`, the same ratio to its 14.95 base). The former single floor of 11.0 was set when the furnace base was 13.0 on a net basis; after the recovered-gas rework moved the base to 19.4 gross, it no longer bound (2%/yr reaches 11.7 by 2050).
 
 ### Changed
 - Source comments for the recovered-gas defaults and coke-oven values cite the plant energy balances as published ABM balances and company data, without naming the confidential source, and report ranges from the published balances only.

@@ -101,6 +101,23 @@ def _install_safe_show():
 # ============================================
 
 DATA_DIR = "datasets/steel/likely"
+
+# Blast-furnace energy-intensity floors (GJ per t hot metal), applied after the
+# efficiency schedule. They are on the gross basis of energy_int.yml, where the
+# furnace's recovered gas is credited elsewhere (the plant gas pool), not netted.
+# Fruehan et al. (2000, Table E-1) give a practical minimum of 10.4 GJ/t for
+# liquid hot metal NET of an off-gas credit of about 5.4-5.6 GJ/t, so the coke
+# furnace floor is 10.4 + 5.6 = 16.0 gross. The former single floor of 11.0 was
+# set when the furnace base was 13.0 on a net basis; after the gas rework moved
+# the base to 19.4 gross, 11.0 no longer bound (2%/yr reaches 11.7 by 2050).
+# The charcoal furnace (base 14.95, BF_BOF_charcoal.yml) keeps the same ratio of
+# floor to base, 14.95 * 16.0 / 19.4 = 12.3; Fruehan covers coke ironmaking only.
+BF_FLOOR_COKE = 16.0
+BF_FLOOR_CHARCOAL = 12.3
+
+
+def _bf_floor(config: str) -> float:
+    return BF_FLOOR_CHARCOAL if str(config).strip().lower() == "charcoal" else BF_FLOOR_COKE
 # The paper's reference product: HOT-ROLLED FLAT STEEL, the finished-steel
 # boundary of the manuscript (rolled after hot rolling; no post-forming, no
 # surface finishing). The scenario model must use the same product as the
@@ -225,7 +242,7 @@ def _ef_core_cached(route: str, config: str, year: int, base_year: int, annual_i
     scn.setdefault("snapshot_year", int(year))
     # Enforce BF minimum base intensity (post-schedule) as an explicit floor
     if route.upper().startswith("BF"):
-        scn.setdefault("energy_int_floor", {})["Blast Furnace"] = 11.0
+        scn.setdefault("energy_int_floor", {})["Blast Furnace"] = _bf_floor(config)
     # Merge baseline route defaults first
     if base_defaults:
         scn = _merge_scenarios(base_defaults, scn)
@@ -383,7 +400,7 @@ def _ef_core_run_with_picks(route: str, config: str, year: int, base_year: int, 
     }
     scn.setdefault("snapshot_year", int(year))
     if route.upper().startswith("BF"):
-        scn.setdefault("energy_int_floor", {})["Blast Furnace"] = 11.0
+        scn.setdefault("energy_int_floor", {})["Blast Furnace"] = _bf_floor(config)
     # Merge route defaults, then portfolio/default scenario overrides
     if base_defaults:
         scn = _merge_scenarios(base_defaults, scn)
@@ -575,7 +592,8 @@ def simulate_steel_transition(bf_fleet, **params):
     coal_bfs = bf_fleet[bf_fleet["Fuel"] == "coal"].copy()
     charcoal_bfs = bf_fleet[bf_fleet["Fuel"] == "charcoal"].copy()
     
-    # Note: enforce BF minimum intensity via energy_int_floor (11 MJ) in core,
+    # Note: enforce BF minimum intensity via energy_int_floor (BF_FLOOR_COKE /
+    # BF_FLOOR_CHARCOAL, GJ/t HM) in core,
     # not an EF floor here.
     
     # Baseline capacities

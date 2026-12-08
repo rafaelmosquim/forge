@@ -64,3 +64,6 @@ _preview_*.txt
 # Reference material (user's own, not FORGE source data)
 training-balances/
 datasets/aluminum/*.xlsx
+
+# Plant-specific datasets that may be used but not published (see streamlit_app._add_private_datasets)
+datasets/*/_private/

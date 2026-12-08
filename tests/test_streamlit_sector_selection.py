@@ -56,7 +56,7 @@ def test_selecting_steel_loads_steel_dataset():
 
     datasets = {sb.key: sb for sb in at.selectbox}
     assert datasets["dataset_select_steel"].options == [
-        "Likely", "Optimistic (Low)", "Pessimistic (High)", "Usiminas",
+        "Likely", "Optimistic (Low)", "Pessimistic (High)",
     ]
 
     route_boxes = [sb for sb in at.selectbox if (sb.label or "").lower() == "route"]

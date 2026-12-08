@@ -113,7 +113,6 @@ SECTOR_CONFIG = {
             "Likely": "datasets/steel/likely",
             "Optimistic (Low)": "datasets/steel/optimistic_low",
             "Pessimistic (High)": "datasets/steel/pessimistic_high",
-            "Usiminas": "datasets/steel/usiminas",
         },
         "default_dataset": "Likely",
         "preferred_scenario": "BF_BOF_coal.yml",
@@ -126,6 +125,26 @@ SECTOR_CONFIG = {
         "preferred_scenario": "primary-al.yml",
     },
 }
+
+def _add_private_datasets() -> None:
+    """List local datasets kept outside version control.
+
+    Plant-specific datasets that may be used but not published live under
+    datasets/<sector>/_private/ (git-ignored). They are offered in the menu only
+    when FORGE_PRIVATE_DATASETS is set, so a public checkout and the tests see
+    the same menu.
+    """
+    if os.environ.get("FORGE_PRIVATE_DATASETS", "").strip().lower() not in {"1", "true", "yes", "on"}:
+        return
+    for sector, cfg in SECTOR_CONFIG.items():
+        base = Path("datasets") / sector.lower() / "_private"
+        if base.is_dir():
+            for d in sorted(p for p in base.iterdir() if p.is_dir()):
+                cfg["datasets"].setdefault(f"Private: {d.name}", str(d))
+
+
+_add_private_datasets()
+
 
 def _render_svg(path: Path, width_px: int = 100):
     """Inline an SVG in Streamlit via data URI."""

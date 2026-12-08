@@ -9,6 +9,7 @@ Route emission factors and every result without efficiency gains are identical t
 
 ### Changed
 - Source comments for the recovered-gas defaults and coke-oven values cite the plant energy balances as published ABM balances and company data, without naming the confidential source, and report ranges from the published balances only.
+- A plant-specific steel dataset that its data agreement does not allow to be published is no longer tracked, and the app no longer lists it. Datasets of this kind stay local under `datasets/<sector>/_private/` (git-ignored); the app offers them only when `FORGE_PRIVATE_DATASETS` is set.
 
 ## 2.1.1 (2026-11-05)
 
